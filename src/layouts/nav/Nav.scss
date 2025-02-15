@@ -1,6 +1,6 @@
-* {
-  //   border: 1px solid greenyellow;
-}
+// * {
+//     border: 1px solid greenyellow;
+// }
 
 nav {
   width: 100%;
@@ -42,20 +42,26 @@ nav {
       &.plus {
         width: 40px;
         height: 40px;
-        background-color: rgba(102, 102, 102, 0.279);
+        // background-color: rgba(102, 102, 102, 0.279);
+        border: 3px solid rgb(145, 145, 145);
         border-radius: 50%;
         padding: 5px;
         top: -20px;
+        // transform: scale(1.2);
+        
+        
 
         .link {
+        // transform: scale(1.2);
+
           &::before {
             content: "";
             position: absolute;
-            top: 1px;
-            right: -16px;
+            top: -1px;
+            right: -19px;
             width: 10px;
             height: 10px;
-            // background-color: rgba(255, 255, 255, 0.156);
+            // background-color: rgba(255, 3, 3, 0.156);
             border-bottom-left-radius: 20px;
             box-shadow: -1px 2px 0px #191919;
             transform: rotate(-14deg);
@@ -64,11 +70,11 @@ nav {
           &::after {
             content: "";
             position: absolute;
-            top: 1px;
-            left: -16px;
+            top: -1px;
+            left: -19px;
             width: 10px;
             height: 10px;
-            // background-color: rgba(255, 255, 255, 0.156);
+            // background-color: rgba(255, 3, 3, 0.156);
             border-bottom-right-radius: 20px;
             box-shadow: 1px 2px 0px #191919;
             transform: rotate(14deg);

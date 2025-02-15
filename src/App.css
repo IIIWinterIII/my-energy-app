@@ -8,4 +8,10 @@
 main {
   width: 100%;
   flex: 1;
+  margin-bottom: 4em;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
 }
