@@ -5,13 +5,12 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
-import dataEnergy from "../../dataEnergy";
+import dataEnergy from "../../../../dataEnergy";
 
 function CarouselTopHome() {
   return (
     <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
       <Swiper
-     
         style={{ width: "85%", height: "300px" }}
         slidesPerView={3.2}
         spaceBetween={10}
@@ -21,12 +20,15 @@ function CarouselTopHome() {
       >
         {dataEnergy.map(({ id, name, image }) => (
           <SwiperSlide key={id} style={{ width: "100px" }}>
-            <img
-              style={{ width: "150px", height: "auto" }}
-              className=" object-cover"
-              src={image}
-              alt={name}
-            />
+            <div>
+              <img
+                style={{ width: "150px", height: "auto" }}
+                className=" object-cover"
+                src={image}
+                alt={name}
+              />
+              <p>{name}</p>
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>

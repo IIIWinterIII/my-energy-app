@@ -1,7 +1,7 @@
 import "./Home.scss"
 
-import Search from "../../components/search/Search";
-import CarouselTopHome from "../../components/carousel_top_home/CarouselTopHome";
+import Search from "./components/search/Search";
+import CarouselTopHome from "./components/carousel_top_home/CarouselTopHome";
 
 
 function Home() {
@@ -9,7 +9,7 @@ function Home() {
         <div className="home-container">
             <Search />
             <CarouselTopHome />
-            <h1>Home</h1>
+            
         </div>
     );
 }
