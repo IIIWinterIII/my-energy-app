@@ -1,0 +1,29 @@
+.carousel-container {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+
+  .swiper {
+    width: 85%;
+    height: 300px;
+
+    .slide {
+      width: 150px;
+      height: 250px;
+      overflow: hidden;
+
+      .product-block {
+        .img-product {
+          width: 100%;
+          height: auto;
+          object-fit: cover;
+        }
+
+        // .name-product {
+        // }
+      }
+    }
+  }
+}
