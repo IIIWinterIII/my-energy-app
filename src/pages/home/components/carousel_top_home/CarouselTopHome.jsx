@@ -5,6 +5,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Autoplay, Pagination } from "swiper/modules";
 import dataEnergy from "../../../../dataEnergy";
+import { Link } from "react-router-dom";
 
 function CarouselTopHome() {
   return (
@@ -21,10 +22,12 @@ function CarouselTopHome() {
       >
         {dataEnergy.map(({ id, name, image }) => (
           <SwiperSlide key={id} className="slide">
+            <Link to={`/product/${id}`}>
             <div className="product-block">
               <img className="img-product" src={image} alt={name} />
               <p className="name-product">{name}</p>
             </div>
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper>

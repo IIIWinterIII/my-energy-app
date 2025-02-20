@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import Nav from "./layouts/nav/Nav";
 import routes from "./routes";
+import ProductDetails from "./pages/product_details/ProductDetails";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
           {routes.map(({ path, component: Component }, index) => (
             <Route key={index} path={path} element={<Component />} />
           ))}
+          <Route path="/product/:id" element={<ProductDetails />} />
         </Routes>
       </main>
 
