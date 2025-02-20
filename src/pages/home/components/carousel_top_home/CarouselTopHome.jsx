@@ -3,7 +3,7 @@ import "./CarouselTopHome.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import { Pagination } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import dataEnergy from "../../../../dataEnergy";
 
 function CarouselTopHome() {
@@ -11,11 +11,13 @@ function CarouselTopHome() {
     <div className="carousel-container">
       <h3>Популярные энергетики</h3>
       <Swiper
+        loop={true}
         slidesPerView={2}
         spaceBetween={10}
         pagination={{ clickable: false }}
-        modules={[Pagination]}
+        modules={[Autoplay, Pagination]}
         className="swiper"
+        autoplay={{ delay: 3000, disableOnInteraction: false }}
       >
         {dataEnergy.map(({ id, name, image }) => (
           <SwiperSlide key={id} className="slide">
