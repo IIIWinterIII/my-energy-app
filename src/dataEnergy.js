@@ -10,6 +10,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/Adrenaline-extra.webp",
+    isNew: true,        // Новый
+    isPopular: false,   // Не популярный
+    isSugarFree: false // С сахаром
   },
   {
     id: 2,
@@ -22,6 +25,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/flash-berry-mix.webp",
+    isNew: false,       // Не новый
+    isPopular: true,    // Популярный
+    isSugarFree: false // С сахаром
   },
   {
     id: 3,
@@ -34,6 +40,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/flash-original.webp",
+    isNew: false,       // Не новый
+    isPopular: true,    // Популярный
+    isSugarFree: true  // Без сахара
   },
   {
     id: 4,
@@ -46,6 +55,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/Gorilla_origanal.webp",
+    isNew: true,        // Новый
+    isPopular: false,   // Не популярный
+    isSugarFree: false // С сахаром
   },
   {
     id: 5,
@@ -58,6 +70,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/Tornado-iceberry.webp",
+    isNew: false,       // Не новый
+    isPopular: true,    // Популярный
+    isSugarFree: true  // Без сахара
   },
   {
     id: 6,
@@ -70,6 +85,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/Tornado-lemoncake.webp",
+    isNew: false,       // Не новый
+    isPopular: false,   // Не популярный
+    isSugarFree: false // С сахаром
   },
   {
     id: 7,
@@ -82,6 +100,9 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/tornado-storm.webp",
+    isNew: true,        // Новый
+    isPopular: true,    // Популярный
+    isSugarFree: true  // Без сахара
   },
   {
     id: 8,
@@ -94,7 +115,10 @@ const dataEnergy = [
     sugar: 54,
     description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
     image: "src/assets/images/tornado-watermelon.webp",
-  },
+    isNew: false,       // Не новый
+    isPopular: false,   // Не популярный
+    isSugarFree: true  // Без сахара
+  }
 ];
 
 export default dataEnergy;
