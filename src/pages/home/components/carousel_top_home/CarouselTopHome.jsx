@@ -18,7 +18,7 @@ function CarouselTopHome() {
         pagination={{ clickable: false }}
         modules={[Autoplay, Pagination]}
         className="swiper"
-        autoplay={{ delay: 3000, disableOnInteraction: false }}
+        autoplay={{ delay: 5000, disableOnInteraction: false }}
       >
         {dataEnergy.map(({ id, name, image }) => (
           <SwiperSlide key={id} className="slide">
