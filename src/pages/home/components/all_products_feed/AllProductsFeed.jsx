@@ -8,20 +8,21 @@ function AllProductsFeed() {
 
   const filters = [
     { id: "all", name: "Все", type: "tag" },
-    { id: "sugar_free", name: "Без сахара", type: "tag" },
-    { id: "popular", name: "Популярные", type: "tag" },
     { id: "new", name: "Новые", type: "tag" },
-    {
-      id: "flavor",
-      name: "По вкусу",
-      type: "dropdown",
-      options: ["Цитрус", "Ягоды", "Тропический"],
-    },
+    { id: "popular", name: "Популярные", type: "tag" },
+    { id: "sugar_free", name: "Без сахара", type: "tag" },
     {
       id: "brand",
       name: "По бренду",
       type: "dropdown",
-      options: ["Red Bull", "Monster", "Adrenaline"],
+      options: [
+        "Все",
+        "Red Bull",
+        "Monster",
+        "Adrenaline",
+        "Tornado energy",
+        "Gorilla",
+      ],
     },
   ];
 
@@ -30,8 +31,8 @@ function AllProductsFeed() {
     if (activeFilter === "sugar_free") return product.isSugarFree;
     if (activeFilter === "popular") return product.isPopular;
     if (activeFilter === "new") return product.isNew;
-    if (activeFilter === "flavor") return product.flavor === activeFilter; // Пример для фильтра по вкусу
-    if (activeFilter === "brand") return product.brand === activeFilter; // Пример для фильтра по бренду
+    if (activeFilter !== "Все" && filters.some((f) => f.id === "brand"))
+      return product.brand === activeFilter;
     return true;
   });
 
@@ -77,7 +78,6 @@ function AllProductsFeed() {
               alt={product.name}
             />
             <h3>{product.name}</h3>
-            <p>Цена: {product.price}₽</p>
           </div>
         ))}
       </div>

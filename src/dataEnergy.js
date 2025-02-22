@@ -47,7 +47,7 @@ const dataEnergy = [
   {
     id: 4,
     name: "Gorilla Original",
-    brand: "Gorilla energy drink",
+    brand: "Gorilla",
     flavor: "Original",
     volume: 500,
     caffeine: 160,
