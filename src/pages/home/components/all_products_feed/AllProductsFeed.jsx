@@ -4,7 +4,12 @@ import "./AllProductsFeed.scss";
 import dataEnergy from "../../../../dataEnergy";
 
 function AllProductsFeed() {
-  const [activeFilter, setActiveFilter] = useState("all");
+  const [filtersState, setFiltersState] = useState({
+    brand: "Все",
+    sugar_free: false,
+    popular: false,
+    new: false,
+  });
 
   const filters = [
     { id: "all", name: "Все", type: "tag" },
@@ -26,14 +31,22 @@ function AllProductsFeed() {
     },
   ];
 
+  const handleFilterChange = (filterId, value) => {
+    setFiltersState((prevState) => ({
+      ...prevState,
+      [filterId]: value,
+    }));
+  };
+
   const filteredProducts = dataEnergy.filter((product) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "sugar_free") return product.isSugarFree;
-    if (activeFilter === "popular") return product.isPopular;
-    if (activeFilter === "new") return product.isNew;
-    if (activeFilter !== "Все" && filters.some((f) => f.id === "brand"))
-      return product.brand === activeFilter;
-    return true;
+    const { brand, sugar_free, popular, new: isNew } = filtersState;
+
+    const matchesBrand = brand === "Все" || product.brand === brand;
+    const matchesSugarFree = sugar_free ? product.isSugarFree : true;
+    const matchesPopular = popular ? product.isPopular : true;
+    const matchesNew = isNew ? product.isNew : true;
+
+    return matchesBrand && matchesSugarFree && matchesPopular && matchesNew;
   });
 
   return (
@@ -45,8 +58,8 @@ function AllProductsFeed() {
               <div key={filter.id}>
                 <label>{filter.name}</label>
                 <select
-                  onChange={(e) => setActiveFilter(e.target.value)}
-                  defaultValue={activeFilter}
+                  onChange={(e) => handleFilterChange(filter.id, e.target.value)}
+                  value={filtersState[filter.id]}
                 >
                   {filter.options.map((option) => (
                     <option key={option} value={option}>
@@ -60,7 +73,7 @@ function AllProductsFeed() {
             return (
               <button
                 key={filter.id}
-                onClick={() => setActiveFilter(filter.id)}
+                onClick={() => handleFilterChange(filter.id, !filtersState[filter.id])}
               >
                 {filter.name}
               </button>
