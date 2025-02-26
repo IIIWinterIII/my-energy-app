@@ -32,11 +32,26 @@ function AllProductsFeed() {
   ];
 
   const handleFilterChange = (filterId, value) => {
-    setFiltersState((prevState) => ({
-      ...prevState,
-      [filterId]: value,
-    }));
+    if (filterId === "all") {
+      setFiltersState({
+        brand: "Все",
+        sugar_free: false,
+        popular: false,
+        new: false,
+      });
+    } else {
+      setFiltersState((prevState) => ({
+        ...prevState,
+        [filterId]: value,
+      }));
+    }
   };
+
+  const isAllActive =
+    filtersState.brand === "Все" &&
+    !filtersState.sugar_free &&
+    !filtersState.popular &&
+    !filtersState.new;
 
   const filteredProducts = dataEnergy.filter((product) => {
     const { brand, sugar_free, popular, new: isNew } = filtersState;
@@ -50,15 +65,18 @@ function AllProductsFeed() {
   });
 
   return (
-    <div>
+    <div className="all-product-home-container">
       <div className="filters">
         {filters.map((filter) => {
           if (filter.type === "dropdown") {
             return (
-              <div key={filter.id}>
-                <label>{filter.name}</label>
+              <div key={filter.id} className="filter-item select-btn-filter">
+                <label className="filter-label">{filter.name}</label>
                 <select
-                  onChange={(e) => handleFilterChange(filter.id, e.target.value)}
+                  className="filter-select"
+                  onChange={(e) =>
+                    handleFilterChange(filter.id, e.target.value)
+                  }
                   value={filtersState[filter.id]}
                 >
                   {filter.options.map((option) => (
@@ -72,8 +90,19 @@ function AllProductsFeed() {
           } else {
             return (
               <button
+                className={`filter-item btn-filter ${
+                  filter.id === "all"
+                    ? isAllActive
+                      ? "active"
+                      : ""
+                    : filtersState[filter.id]
+                    ? "active"
+                    : ""
+                }`}
                 key={filter.id}
-                onClick={() => handleFilterChange(filter.id, !filtersState[filter.id])}
+                onClick={() =>
+                  handleFilterChange(filter.id, !filtersState[filter.id])
+                }
               >
                 {filter.name}
               </button>
@@ -86,11 +115,11 @@ function AllProductsFeed() {
         {filteredProducts.map((product) => (
           <div key={product.id} className="product-card">
             <img
-              style={{ width: 100 }}
+              className="product-image"
               src={product.image}
               alt={product.name}
             />
-            <h3>{product.name}</h3>
+            <h3 className="product-name">{product.name}</h3>
           </div>
         ))}
       </div>
