@@ -13,6 +13,7 @@ const dataEnergy = [
     isNew: true, // Новый
     isPopular: false, // Не популярный
     isSugarFree: false, // С сахаром
+    isFavorite: false,
   },
   {
     id: 2,
@@ -28,6 +29,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: true, // Популярный
     isSugarFree: false, // С сахаром
+    isFavorite: false,
   },
   {
     id: 3,
@@ -43,6 +45,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: true, // Популярный
     isSugarFree: true, // Без сахара
+    isFavorite: false,
   },
   {
     id: 4,
@@ -58,6 +61,7 @@ const dataEnergy = [
     isNew: true, // Новый
     isPopular: false, // Не популярный
     isSugarFree: false, // С сахаром
+    isFavorite: false,
   },
   {
     id: 5,
@@ -73,6 +77,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: true, // Популярный
     isSugarFree: true, // Без сахара
+    isFavorite: false,
   },
   {
     id: 6,
@@ -88,6 +93,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: false, // Не популярный
     isSugarFree: false, // С сахаром
+    isFavorite: false,
   },
   {
     id: 7,
@@ -103,6 +109,7 @@ const dataEnergy = [
     isNew: true, // Новый
     isPopular: true, // Популярный
     isSugarFree: true, // Без сахара
+    isFavorite: false,
   },
   {
     id: 8,
@@ -118,6 +125,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: false, // Не популярный
     isSugarFree: true, // Без сахара
+    isFavorite: false,
   },
 ];
 
