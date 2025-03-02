@@ -45,7 +45,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: true, // Популярный
     isSugarFree: true, // Без сахара
-    isFavorite: false,
+    isFavorite: true,
   },
   {
     id: 4,
@@ -77,7 +77,7 @@ const dataEnergy = [
     isNew: false, // Не новый
     isPopular: true, // Популярный
     isSugarFree: true, // Без сахара
-    isFavorite: false,
+    isFavorite: true,
   },
   {
     id: 6,
