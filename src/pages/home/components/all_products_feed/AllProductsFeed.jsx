@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import "./AllProductsFeed.scss";
 import dataEnergy from "../../../../dataEnergy";
-import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
