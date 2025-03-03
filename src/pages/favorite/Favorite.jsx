@@ -36,10 +36,7 @@ function Favorite() {
 
       setstateFavorite(!stateFavorite)
     
-      // Ждём 2 секунды перед обновлением списка избранного
-      setTimeout(() => {
         updateFavorites();
-      }, 1000);
   };
   
   return (
