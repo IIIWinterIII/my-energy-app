@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import "./AllProductsFeed.scss";
 import dataEnergy from "../../../../dataEnergy";
-import { faHeart } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import FavoriteButton from "../../../../components_global/FavoriteButton.jsx";
 
 function AllProductsFeed() {
   const [filtersState, setFiltersState] = useState({
@@ -116,11 +116,7 @@ function AllProductsFeed() {
       <div className="grid">
         {filteredProducts.map((product) => (
           <div key={product.id} className="product-card">
-            <button>
-            <FontAwesomeIcon
-              icon={faHeart}
-            />
-          </button>
+            <FavoriteButton id={product.id} />
             <img
               className="product-image"
               src={product.image}

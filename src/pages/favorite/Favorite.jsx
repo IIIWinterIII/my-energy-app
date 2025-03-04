@@ -7,8 +7,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 
-
-
 function Favorite() {
   const [dataFavorite, setdataFavorite] = useState([]);
   const [unfavoritingIds, setUnfavoritingIds] = useState([]);
@@ -37,26 +35,32 @@ function Favorite() {
   };
 
   return (
-    <div>
-      <h1>Избранное</h1>
-      {dataFavorite.map((item) => (
-        <div key={item.id} className="item-card">
-          <button onClick={() => chosenOneProduct(item.id)}>
-            <FontAwesomeIcon
-              icon={
-                unfavoritingIds.includes(item.id) ? faHeartRegular : faHeart
-              }
+    <div className="favorite-container">
+      <h1 className="favorite-title">Избранное</h1>
+      <div className="favorite-grid">
+        {dataFavorite.map((item) => (
+          <div key={item.id} className="item-card">
+            <button
+              className="favorite-btn"
+              onClick={() => chosenOneProduct(item.id)}
+            >
+              <FontAwesomeIcon
+                icon={
+                  unfavoritingIds.includes(item.id)
+                    ? faHeartRegular
+                    : faHeart
+                }
+              />
+            </button>
+            <img
+              className="item-image"
+              src={item.image}
+              alt={item.name}
             />
-          </button>
-          <img
-            style={{ width: 150 }}
-            className="item-image"
-            src={item.image}
-            alt={item.name}
-          />
-          <h3 className="item-name">{item.name}</h3>
-        </div>
-      ))}
+            <h3 className="item-name">{item.name}</h3>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
