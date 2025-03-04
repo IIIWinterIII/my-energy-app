@@ -11,34 +11,28 @@ function Favorite() {
   const [dataFavorite, setdataFavorite] = useState([]);
   const [stateFavorite, setstateFavorite] = useState(true);
 
-
-
-
   useEffect(() => {
-    
-    updateFavorites()
-      
-    
+    updateFavorites();
   }, []);
-  
+
   const updateFavorites = () => {
-        setdataFavorite(dataEnergy.filter((product) => product.isFavorite));
-      };
-    
-      console.log(dataFavorite);
+    setdataFavorite(dataEnergy.filter((product) => product.isFavorite));
+  };
+
+  console.log(dataFavorite);
 
   const chosenOneProduct = (id) => {
     dataEnergy.forEach((product) => {
-        if (product.id === id) {
-          product.isFavorite = !product.isFavorite;
-        }
-      });
+      if (product.id === id) {
+        product.isFavorite = !product.isFavorite;
+      }
+    });
 
-      setstateFavorite(!stateFavorite)
-    
-        updateFavorites();
+    setstateFavorite(!stateFavorite);
+
+    updateFavorites();
   };
-  
+
   return (
     <div>
       <h1>Избранное</h1>
@@ -46,9 +40,7 @@ function Favorite() {
       {dataFavorite.map((item) => (
         <div key={item.id} className="item-card">
           <button onClick={() => chosenOneProduct(item.id)}>
-            <FontAwesomeIcon
-              icon={ stateFavorite ? faHeart : faHeartRegular}
-            />
+            <FontAwesomeIcon icon={stateFavorite ? faHeart : faHeartRegular} />
           </button>
           <img
             style={{ width: 150 }}
