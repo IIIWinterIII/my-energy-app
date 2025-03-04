@@ -7,9 +7,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 
+
+
 function Favorite() {
   const [dataFavorite, setdataFavorite] = useState([]);
-  const [stateFavorite, setstateFavorite] = useState(true);
+  const [unfavoritingIds, setUnfavoritingIds] = useState([]);
 
   useEffect(() => {
     updateFavorites();
@@ -19,28 +21,32 @@ function Favorite() {
     setdataFavorite(dataEnergy.filter((product) => product.isFavorite));
   };
 
-  console.log(dataFavorite);
-
   const chosenOneProduct = (id) => {
-    dataEnergy.forEach((product) => {
-      if (product.id === id) {
-        product.isFavorite = !product.isFavorite;
-      }
-    });
+    setUnfavoritingIds((prev) => [...prev, id]);
 
-    setstateFavorite(!stateFavorite);
+    setTimeout(() => {
+      dataEnergy.forEach((product) => {
+        if (product.id === id) {
+          product.isFavorite = false;
+        }
+      });
 
-    updateFavorites();
+      updateFavorites();
+      setUnfavoritingIds((prev) => prev.filter((itemId) => itemId !== id));
+    }, 2000);
   };
 
   return (
     <div>
       <h1>Избранное</h1>
-      {/* Список избранного ❤️ */}
       {dataFavorite.map((item) => (
         <div key={item.id} className="item-card">
           <button onClick={() => chosenOneProduct(item.id)}>
-            <FontAwesomeIcon icon={stateFavorite ? faHeart : faHeartRegular} />
+            <FontAwesomeIcon
+              icon={
+                unfavoritingIds.includes(item.id) ? faHeartRegular : faHeart
+              }
+            />
           </button>
           <img
             style={{ width: 150 }}
