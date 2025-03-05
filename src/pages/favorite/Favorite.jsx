@@ -6,6 +6,7 @@ import dataEnergy from "../../dataEnergy";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
+import { Link } from "react-router-dom";
 
 function Favorite() {
   const [dataFavorite, setdataFavorite] = useState([]);
@@ -39,7 +40,8 @@ function Favorite() {
       <h1 className="favorite-title">Избранное</h1>
       <div className="favorite-grid">
         {dataFavorite.map((item) => (
-          <div key={item.id} className="item-card">
+          <Link key={item.id} to={`/product/${item.id}`}>
+          <div className="item-card">
             <button
               className="favorite-btn"
               onClick={() => chosenOneProduct(item.id)}
@@ -56,9 +58,10 @@ function Favorite() {
               className="item-image"
               src={item.image}
               alt={item.name}
-            />
+              />
             <h3 className="item-name">{item.name}</h3>
           </div>
+              </Link>
         ))}
       </div>
     </div>
