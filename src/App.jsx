@@ -15,7 +15,6 @@ function App() {
           <Route path="/product/:id" element={<ProductDetails />} />
         </Routes>
       </main>
-
       <Nav />
     </div>
   );
