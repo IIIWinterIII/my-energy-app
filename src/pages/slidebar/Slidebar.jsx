@@ -1,4 +1,4 @@
-import "./Slidebar.scss"
+import "./Slidebar.scss";
 
 function Slidebar() {
     return (
