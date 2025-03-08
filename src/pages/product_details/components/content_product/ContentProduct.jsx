@@ -14,13 +14,14 @@ function ContentProduct() {
 
   // Функция для обновления рейтинга
   const updateRating = (productId, newRating) => {
+    // Обновляем рейтинг в текущем продукте
     const updatedProduct = { ...product, rating: newRating };
-    setProduct(updatedProduct);  // Обновляем состояние текущего продукта
+    setProduct(updatedProduct); // Обновляем состояние текущего продукта
 
     // Тут можно обновить рейтинг в dataEnergy, если нужно
     dataEnergy.forEach((item) => {
       if (item.id === productId) {
-        item.rating = newRating;
+        item.rating = newRating; // Обновляем рейтинг в глобальном массиве
       }
     });
   };
@@ -54,7 +55,7 @@ function ContentProduct() {
         <Rating
           productId={product.id}
           initialRating={product.rating}
-          onUpdateRating={updateRating}
+          onUpdateRating={updateRating} // Передаем функцию для обновления рейтинга
         />
       </div>
     </div>

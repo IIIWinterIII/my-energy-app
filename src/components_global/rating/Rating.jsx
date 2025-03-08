@@ -1,28 +1,33 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 
-function Rating({ productId, initialRating, onUpdateRating }) {
+const Rating = ({ productId, initialRating, onUpdateRating }) => {
   const [rating, setRating] = useState(initialRating);
 
   const handleRatingChange = (newRating) => {
     setRating(newRating);
-    onUpdateRating(productId, newRating);
+    onUpdateRating(productId, newRating); // Отправляем новый рейтинг
   };
 
   return (
-    <div className="rating">
-      <h4>Оцените продукт:</h4>
+    <div className="rating-container">
       {[1, 2, 3, 4, 5].map((star) => (
         <span
           key={star}
-          className={`star ${star <= rating ? "active" : ""}`}
+          className={`star ${star <= rating ? "filled" : ""}`}
           onClick={() => handleRatingChange(star)}
         >
           ★
         </span>
       ))}
-      <p>Текущий рейтинг: {rating}</p>
     </div>
   );
-}
+};
+
+Rating.propTypes = {
+  productId: PropTypes.string.isRequired,
+  initialRating: PropTypes.number.isRequired,
+  onUpdateRating: PropTypes.func.isRequired,
+};
 
 export default Rating;
