@@ -32,33 +32,34 @@ function ContentProduct() {
 
   return (
     <div className="content-product">
-      <img style={{ width: 350 }} src={product.image} alt={product.name} />
-      <h1>{product.name}</h1>
-      <p>Бренд: {product.brand}</p>
-      <p>Вкус: {product.flavor}</p>
-      <p>Объём: {product.volume} </p>
-      <div>
-        <p>Уровень энергии</p>
-        <p>Кофеин: {product.caffeine}</p>
-        <p>Таурин: {product.taurine}</p>
-        <p>Сахар: {product.sugar}</p>
-      </div>
-      <div>
-        <p>Описание:</p>
-        <p>{product.description}</p>
-      </div>
-
-      {/* Добавляем компонент рейтинга */}
-      <div className="rating-section">
-        <p>Рейтинг продукта:</p>
-        <p>{product.rating} из 5</p>
-        <Rating
-          productId={product.id}
-          initialRating={product.rating}
-          onUpdateRating={updateRating} // Передаем функцию для обновления рейтинга
-        />
-      </div>
+    <img src={product.image} alt={product.name} />
+    <h1>{product.name}</h1>
+    <p>Бренд: {product.brand}</p>
+    <p>Вкус: {product.flavor}</p>
+    <p>Объём: {product.volume} </p>
+    <div>
+      <p>Уровень энергии</p>
+      <p>Кофеин: {product.caffeine}</p>
+      <p>Таурин: {product.taurine}</p>
+      <p>Сахар: {product.sugar}</p>
     </div>
+    <div>
+      <p>Описание:</p>
+      <p>{product.description}</p>
+    </div>
+  
+    {/* Добавляем компонент рейтинга */}
+    <div className="rating-section">
+      <p>Рейтинг продукта:</p>
+      <p>{product.rating} из 5</p>
+      <Rating
+        productId={product.id}
+        initialRating={product.rating}
+        onUpdateRating={updateRating} // Передаем функцию для обновления рейтинга
+      />
+    </div>
+  </div>
+  
   );
 }
 

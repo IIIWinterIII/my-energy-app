@@ -1,0 +1,27 @@
+.rating-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 2rem;
+  }
+  
+  .star {
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    color: #ccc; // Серая звезда по умолчанию
+  }
+  
+  .star.filled {
+    color: #f4b400; // Жёлтый цвет для заполненной звезды
+  }
+  
+  .star:hover {
+    transform: scale(1.2); // Увеличение звезды при наведении
+    color: #f4b400; // Желтый при наведении
+  }
+  
+  .star:active {
+    transform: scale(1); // Снимаем увеличение при клике
+  }
+  
