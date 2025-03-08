@@ -18,7 +18,7 @@ function Top() {
       <div className="top-products-list">
         {topProducts.map((product) => (
           <div key={product.id} className="product-card">
-            <img src={product.image} alt={product.name} />
+            <img style={{width: 150}} src={product.image} alt={product.name} />
             <h3>{product.name}</h3>
             <p>Рейтинг: {product.rating}</p>
           </div>
