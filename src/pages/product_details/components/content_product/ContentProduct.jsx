@@ -1,7 +1,7 @@
 import { useState } from "react";
 import dataEnergy from "../../../../dataEnergy";
 import { useLocation } from "react-router-dom";
-import Rating from "../../../../components_global/rating/Rating"; // Импортируем компонент рейтинга
+import Rating from "../../../../components_global/rating/Rating"; 
 
 import "./ContentProduct.scss";
 
@@ -48,7 +48,6 @@ function ContentProduct() {
       <p>{product.description}</p>
     </div>
   
-    {/* Добавляем компонент рейтинга */}
     <div className="rating-section">
       <p>Рейтинг продукта:</p>
       <p>{product.rating} из 5</p>
