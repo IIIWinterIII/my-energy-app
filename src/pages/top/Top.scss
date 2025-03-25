@@ -1,65 +1,64 @@
 .top-products {
-    padding: 20px;
-    text-align: center;
-  }
-  
-  .top-products-title {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 20px;
-  }
-  
-  .top-products-list {
-    display: flex;
-    flex-direction: column; /* Отображаем карточки по одной в строке */
-    gap: 20px;
-  }
-  
-  .product-card {
-    border-radius: 10px;
-    padding: 10px;
-    text-align: center;
-    transition: transform 0.3s ease;
-    width: 100%; /* Убедимся, что карточка занимает всю ширину родителя */
-    max-width: 350px; /* Ограничиваем максимальную ширину карточки */
-    margin: 0 auto; /* Центрируем карточку по горизонтали */
-    border: 2px solid #ddd; /* Стандартная серая граница */
-  }
-  
-  .product-card:hover {
-    transform: scale(1.05);
-  }
-  
-  .product-image {
-    width: 100%;
-    max-width: 150px;
-    border-radius: 10px;
-  }
-  
-  .product-name {
-    font-size: 1.1rem;
-    font-weight: 500;
-    margin: 10px 0;
-  }
-  
-  .product-rating {
-    font-size: 1rem;
-    color: #888;
-  }
-  
-  .product-card.gold {
-    border-color: #ffd700; /* Золотая граница для первого места */
-  }
-  
-  .product-card.silver {
-    border-color: #c0c0c0; /* Серебряная граница для второго места */
-  }
-  
-  .product-card.bronze {
-    border-color: #cd7f32; /* Бронзовая граница для третьего места */
-  }
-  
-  .product-card .rating-section {
-    margin-top: 10px;
-  }
-  
+  padding: 20px;
+  text-align: center;
+}
+
+.top-products-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.top-products-list {
+  display: flex;
+  flex-direction: column; /* Отображаем карточки по одной в строке */
+  gap: 20px;
+}
+
+.product-card {
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  width: 100%; /* Убедимся, что карточка занимает всю ширину родителя */
+  max-width: 350px; /* Ограничиваем максимальную ширину карточки */
+  margin: 0 auto; /* Центрируем карточку по горизонтали */
+  border: 2px solid #ddd; /* Стандартная серая граница */
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.product-image {
+  width: 100%;
+  max-width: 150px;
+  border-radius: 10px;
+}
+
+.product-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.product-rating {
+  font-size: 1rem;
+  color: #888;
+}
+
+.product-card.gold {
+  border-color: #ffd700; /* Золотая граница для первого места */
+}
+
+.product-card.silver {
+  border-color: #c0c0c0; /* Серебряная граница для второго места */
+}
+
+.product-card.bronze {
+  border-color: #cd7f32; /* Бронзовая граница для третьего места */
+}
+
+.product-card .rating-section {
+  margin-top: 10px;
+}

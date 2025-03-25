@@ -34,21 +34,33 @@ function Top() {
     <div className="top-products">
       <h1 className="top-products-title">Топ 10 Энергетиков</h1>
       <div className="top-products-list">
-      {topProducts.map((product, index) => (
-  <div
-    key={product.id}
-    className={`product-card ${index === 0 ? 'gold' : index === 1 ? 'silver' : index === 2 ? 'bronze' : ''}`}
-  >
-    <img className="product-image" src={product.image} alt={product.name} />
-    <h3 className="product-name">{product.name}</h3>
-    <p className="product-rating">Рейтинг: {product.rating}</p>
-    <Rating
-      productId={product.id}
-      initialRating={product.rating}
-      onUpdateRating={updateRating}
-    />
-  </div>
-))}
+        {topProducts.map((product, index) => (
+          <div
+            key={product.id}
+            className={`product-card ${
+              index === 0
+                ? "gold"
+                : index === 1
+                ? "silver"
+                : index === 2
+                ? "bronze"
+                : ""
+            }`}
+          >
+            <img
+              className="product-image"
+              src={product.image}
+              alt={product.name}
+            />
+            <h3 className="product-name">{product.name}</h3>
+            <p className="product-rating">Рейтинг: {product.rating}</p>
+            <Rating
+              productId={product.id}
+              initialRating={product.rating}
+              onUpdateRating={updateRating}
+            />
+          </div>
+        ))}
       </div>
     </div>
   );

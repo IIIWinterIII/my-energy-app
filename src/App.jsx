@@ -1,7 +1,11 @@
-import { Route, Routes } from "react-router-dom";
 import "./App.css";
+
+import { Route, Routes } from "react-router-dom";
+
 import Nav from "./layouts/nav/Nav";
+
 import routes from "./routes";
+
 import ProductDetails from "./pages/product_details/ProductDetails";
 
 function App() {
