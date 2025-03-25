@@ -4,7 +4,7 @@ import "./AllProductsFeed.scss";
 import dataEnergy from "../../../../dataEnergy";
 
 import FavoriteButton from "../../../../components_global/FavoriteButton.jsx";
-// Начать с этого
+
 function AllProductsFeed() {
   const [filtersState, setFiltersState] = useState({
     brand: "Все",
