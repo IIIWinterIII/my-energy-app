@@ -1,7 +1,9 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "./Search.scss";
-import { faSearch } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
+
+import "./Search.scss";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSearch } from "@fortawesome/free-solid-svg-icons";
 
 function Search() {
   const [searchFocus, setSearchFocus] = useState(false);
