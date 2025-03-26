@@ -1,28 +1,132 @@
 .carousel-container {
+  padding: 20px;
   width: 100%;
-  height: auto;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
+  text-align: center;
+  
+  h3 {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
 
   .swiper {
-    width: 85%;
-    height: 300px;
+    position: relative;
+    width: 100%;
+    padding-bottom: 20px;
+  }
+
+  .slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;   
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      transition: transform 0.3s ease;
+      border-radius: 10px;
+
+      .img-product {
+        width: 100%;
+        max-width: 180px;
+        height: auto;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .name-product {
+        font-size: 16px;
+        color: #fff;
+        margin-top: 10px;
+        text-align: center;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+    }
+
+    &:hover .product-block .img-product {
+      transform: scale(1.05);
+    }
+
+    &:hover .name-product {
+      color: #66ff66;  
+    }
+  }
+
+  // Стиль для пагинации
+  .swiper-pagination {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+
+    .swiper-pagination-bullet {
+      background-color: #888;   
+      width: 10px;
+      height: 10px;
+      margin: 0 5px;
+      border-radius: 50%;
+      opacity: 0.7;
+      transition: background-color 0.3s ease;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: #66ff66;  
+    }
+  }
+
+  // Мобильная адаптивность
+  @media (max-width: 768px) {
+    h3 {
+      font-size: 20px;
+    }
+
+    .swiper {
+      padding-bottom: 30px;
+    }
 
     .slide {
-      width: 150px;
-      height: 250px;
-      overflow: hidden;
-
       .product-block {
-        .img-product {
-          width: 100%;
-          height: auto;
-          object-fit: cover;
-        }
+        width: 80%;
+      }
 
-        // .name-product {
-        // }
+      .img-product {
+        max-width: 140px;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    h3 {
+      font-size: 18px;
+    }
+
+    .swiper {
+      padding-bottom: 40px;
+    }
+
+    .slide {
+      .product-block {
+        width: 100%;
+      }
+
+      .img-product {
+        max-width: 120px;
       }
     }
   }
