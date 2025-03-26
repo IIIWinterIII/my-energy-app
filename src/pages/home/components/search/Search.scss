@@ -1,67 +1,65 @@
 .search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+
+  .fixed-line {
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 10px;
-    height: 100vh; // Чтобы контейнер занимал всю высоту экрана, если нужно
-  
-    .fixed-line {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      border: 1px solid #555; // Тёмная рамка
-      border-radius: 50px;
-      padding: 5px 15px;
-      background-color: #333; // Тёмный фон для строки поиска
-      transition: all 0.3s ease;
-  
+    justify-content: flex-start;
+    border: 1px solid #555;
+    border-radius: 50px;
+    padding: 5px 15px;
+    background-color: #333;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: #66ff66;
+    }
+
+    .icon-search {
+      font-size: 20px;
+      color: #888;
+      transition: color 0.3s ease;
+
       &:hover {
-        border-color: #66ff66; // Салатовый цвет при наведении
-      }
-  
-      .icon-search {
-        font-size: 20px;
-        color: #888; // Серый цвет для иконки
-        transition: color 0.3s ease;
-        
-        &:hover {
-          color: #66ff66; // Салатовый цвет при наведении на иконку
-        }
-      }
-  
-      .search-bar {
-        border: none;
-        outline: none;
-        background: transparent;
-        color: #fff;
-        font-size: 16px;
-        padding: 8px 12px;
-        width: 200px;
-        margin-left: 10px;
-        transition: width 0.3s ease;
-  
-        &:focus {
-          width: 250px; // Расширение при фокусе
-          border-bottom: 2px solid #66ff66; // Салатовая линия при фокусе
-        }
-  
-        &::placeholder {
-          color: #aaa; // Цвет для placeholder
-        }
+        color: #66ff66;
       }
     }
-  
-    // Для мобильных устройств
-    @media (max-width: 768px) {
-      .search-bar {
-        width: 150px;
+
+    .search-bar {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      padding: 8px 12px;
+      width: 200px;
+      margin-left: 10px;
+      transition: width 0.3s ease;
+
+      &:focus {
+        width: 250px;
+        border-bottom: 2px solid #66ff66;
       }
-    }
-  
-    @media (max-width: 480px) {
-      .search-bar {
-        width: 120px;
+
+      &::placeholder {
+        color: #aaa;
       }
     }
   }
-  
+
+  // Для мобильных устройств
+  @media (max-width: 768px) {
+    .search-bar {
+      width: 150px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .search-bar {
+      width: 120px;
+    }
+  }
+}
