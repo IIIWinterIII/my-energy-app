@@ -66,8 +66,17 @@ npm install
 npm run dev      # с флагом --host: можно открыть с телефона в той же Wi-Fi сети
 npm run build
 npm run preview  # проверить собранную версию и PWA
-npm run deploy   # опубликовать на GitHub Pages
 ```
+
+## Публикация
+
+Сайт: https://iiiwinteriii.github.io/my-energy-app/
+
+Публикуется автоматически: при каждом пуше в `master` GitHub Actions собирает проект
+(`.github/workflows/deploy.yml`) и выкладывает его на GitHub Pages. Ход сборки виден
+во вкладке **Actions** репозитория.
+
+Один раз нужно включить: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Структура
 
