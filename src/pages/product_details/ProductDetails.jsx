@@ -14,6 +14,7 @@ import {
 import CanImage from "../../components_global/CanImage";
 import FavoriteButton from "../../components_global/FavoriteButton";
 import Rating from "../../components_global/rating/Rating";
+import NutritionInfo from "../../components_global/nutrition/NutritionInfo";
 import { useCollection } from "../../store/collectionContext";
 import { haptic } from "../../utils/theme";
 import { useCanColor } from "../../hooks/useImageColor";
@@ -79,12 +80,6 @@ function ProductDetails() {
     });
   };
 
-  const stats = [
-    { label: "Объём", value: product.volume, unit: "мл" },
-    { label: "Кофеин", value: product.caffeine, unit: "мг" },
-    { label: "Таурин", value: product.taurine, unit: "мг" },
-    { label: "Сахар", value: product.sugarFree ? 0 : product.sugar, unit: "г" },
-  ];
   const triedAt = formatDate(product.triedAt);
 
   return (
@@ -161,15 +156,7 @@ function ProductDetails() {
         </section>
 
         <section className="details-stats">
-          {stats.map(({ label, value, unit }) => (
-            <div key={label} className="details-stat">
-              <span className="details-stat-value">
-                {value === "" || value === undefined ? "—" : value}
-                {value !== "" && value !== undefined && <small> {unit}</small>}
-              </span>
-              <span className="details-stat-label">{label}</span>
-            </div>
-          ))}
+          <NutritionInfo item={product} />
         </section>
 
         <section className="details-block details-counter">

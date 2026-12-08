@@ -15,18 +15,12 @@ import { faBookmark } from "@fortawesome/free-solid-svg-icons";
 import BottomSheet from "../sheet/BottomSheet";
 import CanImage from "../CanImage";
 import Rating from "../rating/Rating";
+import NutritionInfo from "../nutrition/NutritionInfo";
 import { useCollection } from "../../store/collectionContext";
 import { useToast } from "../toast/toastContext";
 import { useCanColor } from "../../hooks/useImageColor";
 import { haptic } from "../../utils/theme";
 import "./ExternalItemSheet.scss";
-
-const STATS = [
-  { field: "volume", label: "Объём", unit: "мл" },
-  { field: "caffeine", label: "Кофеин", unit: "мг" },
-  { field: "taurine", label: "Таурин", unit: "мг" },
-  { field: "sugar", label: "Сахар", unit: "г" },
-];
 
 // Энергетик не из своей коллекции: из базы (source.type = "catalog")
 // или из импортированной коллекции другого человека (source.type = "friend").
@@ -126,26 +120,15 @@ function ExternalItemSheet({ entry, source, onClose, onAdded }) {
           </div>
         </div>
 
-        <div className="external-stats">
-          {STATS.map(({ field, label, unit }) => {
-            const value =
-              field === "sugar" && entry.sugarFree ? 0 : entry[field];
-            const known = value !== "" && value != null;
-            return (
-              <div key={field} className="external-stat">
-                <span className="external-stat-value">
-                  {known ? value : "—"}
-                  {known && <small> {unit}</small>}
-                </span>
-                <span className="external-stat-label">{label}</span>
-              </div>
-            );
-          })}
-        </div>
+        <NutritionInfo item={entry} />
         <p className="external-lock">
           <FontAwesomeIcon icon={faLock} /> Параметры зафиксированы. Пустые
           («—») сможешь заполнить в своей карточке.
         </p>
+
+        {entry.description && (
+          <p className="external-description">{entry.description}</p>
+        )}
 
         {isFriend && entry.note && (
           <div className="external-quote">

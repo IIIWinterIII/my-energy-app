@@ -37,6 +37,10 @@ function normalizeItem(raw) {
     caffeine: toNumber(item.caffeine),
     taurine: toNumber(item.taurine),
     sugar: item.sugarFree ? 0 : toNumber(item.sugar),
+    carbs: toNumber(item.carbs),
+    kcal: toNumber(item.kcal),
+    ingredients: String(item.ingredients ?? ""),
+    highlights: Array.isArray(item.highlights) ? item.highlights : [],
     sugarFree: Boolean(item.sugarFree),
     rating: Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0))),
     favorite: Boolean(item.favorite),
@@ -64,6 +68,7 @@ function snapshotOf(entry) {
   return {
     ...snapshot,
     image: entry.image ?? "",
+    highlights: Array.isArray(entry.highlights) ? entry.highlights : [],
     description: entry.description ?? "",
   };
 }

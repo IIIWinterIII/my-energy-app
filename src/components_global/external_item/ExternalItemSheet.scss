@@ -78,34 +78,9 @@
     color: var(--text-muted);
   }
 
-  .external-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
-  }
-
-  .external-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.625rem 0.25rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-  }
-
-  .external-stat-value {
-    font-size: 1.0625rem;
-    font-weight: 800;
-
-    small {
-      font-size: 0.6875rem;
-      color: var(--text-muted);
-    }
-  }
-
-  .external-stat-label {
-    font-size: 0.6875rem;
-    color: var(--text-muted);
+  .external-description {
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   .external-lock {

@@ -20,7 +20,11 @@ import {
 
 import OnlinePhotoSheet from "./components/OnlinePhotoSheet";
 import ExternalItemSheet from "../../components_global/external_item/ExternalItemSheet";
-import { catalog, randomCatalogHint } from "../../data/catalog";
+import {
+  catalog,
+  NUTRITION_FIELDS,
+  randomCatalogHint,
+} from "../../data/catalog";
 import CanImage from "../../components_global/CanImage";
 import Rating from "../../components_global/rating/Rating";
 import { EMPTY_ITEM, useCollection } from "../../store/collectionContext";
@@ -43,12 +47,11 @@ function loadDraft() {
   }
 }
 
-const NUMBER_FIELDS = [
-  { name: "volume", label: "Объём", unit: "мл" },
-  { name: "caffeine", label: "Кофеин", unit: "мг" },
-  { name: "taurine", label: "Таурин", unit: "мг" },
-  { name: "sugar", label: "Сахар", unit: "г" },
-];
+const NUMBER_FIELDS = NUTRITION_FIELDS.map(({ field, label, unit }) => ({
+  name: field,
+  label,
+  unit,
+}));
 
 function AddForm() {
   const { id } = useParams();
@@ -82,7 +85,7 @@ function AddForm() {
       loadDraft() ?? { ...EMPTY_ITEM, triedAt: today() },
   );
   // Подсказка в полях: реальная пара «бренд + вкус» из базы, каждый раз новая.
-  const [hint, setHint] = useState(randomCatalogHint);
+  const [hint, setHint] = useState(() => randomCatalogHint(items));
   const [catalogOpen, setCatalogOpen] = useState(false);
   const locked = new Set(editing?.locked ?? []);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -107,9 +110,9 @@ function AddForm() {
   const fieldsEmpty = !form.brand && !form.flavor;
   useEffect(() => {
     if (isEdit || !fieldsEmpty) return undefined;
-    const timer = setInterval(() => setHint(randomCatalogHint()), 3500);
+    const timer = setInterval(() => setHint(randomCatalogHint(items)), 3500);
     return () => clearInterval(timer);
-  }, [isEdit, fieldsEmpty]);
+  }, [isEdit, fieldsEmpty, items]);
 
   const brands = useMemo(
     () => [
@@ -203,7 +206,7 @@ function AddForm() {
   const clearDraft = () => {
     localStorage.removeItem(DRAFT_KEY);
     setForm({ ...EMPTY_ITEM, triedAt: today() });
-    setHint(randomCatalogHint());
+    setHint(randomCatalogHint(items));
     setError("");
   };
 
@@ -440,7 +443,7 @@ function AddForm() {
       </div>
 
       <div className="form-group">
-        <span className="field-label">Состав (на банку)</span>
+        <span className="field-label">Пищевая ценность (на банку)</span>
         <div className="number-grid">
           {NUMBER_FIELDS.map(({ name, label, unit }) => {
             const disabled =
@@ -469,6 +472,18 @@ function AddForm() {
             );
           })}
         </div>
+        <label className="field">
+          <span className="field-sublabel">
+            Состав (ингредиенты) {lockIcon("ingredients")}
+          </span>
+          <textarea
+            rows={3}
+            placeholder="Перепиши с банки, если хочешь"
+            disabled={locked.has("ingredients")}
+            value={form.ingredients ?? ""}
+            onChange={(event) => update("ingredients", event.target.value)}
+          />
+        </label>
       </div>
 
       <div className="form-group">
