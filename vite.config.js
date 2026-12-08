@@ -21,6 +21,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webp,ico}"],
+        // ?v=2 у иконок — сброс кэша браузера; для офлайн-кэша это тот же файл.
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         runtimeCaching: [
           {
             // Фото, сохранённые ссылкой на чужой сайт, — кэшируем, чтобы были видны офлайн.
