@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 import { CollectionContext, EMPTY_ITEM } from "./collectionContext";
 import { dbGet, dbSet, requestPersistentStorage } from "./db";
-import { createSeedItems } from "../dataEnergy";
+import { createStarterItems, removeUntouchedDemo } from "../dataEnergy";
 import { lockedFieldsOf, SOURCE_FIELDS } from "../data/catalog";
 import { DEFAULT_APPEARANCE } from "../utils/theme";
 import { normalizeText } from "../utils/collection";
@@ -81,7 +81,7 @@ function CollectionProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const loaded = useRef(false);
 
-  // Загрузка при старте. При первом запуске кладём стартовую коллекцию.
+  // Загрузка при старте. При первом запуске кладём стартовый пример.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -93,13 +93,23 @@ function CollectionProvider({ children }) {
           dbGet("imports"),
         ]);
       if (cancelled) return;
-      setItems(Array.isArray(storedItems) ? storedItems : createSeedItems());
+      // dataVersion 2: старые 8 демо-энергетиков заменены одним примером.
+      const needsDemoCleanup =
+        Array.isArray(storedItems) && (storedSettings?.dataVersion ?? 1) < 2;
+      setItems(
+        !Array.isArray(storedItems)
+          ? createStarterItems()
+          : needsDemoCleanup
+            ? removeUntouchedDemo(storedItems)
+            : storedItems,
+      );
       setWishlist(Array.isArray(storedWishlist) ? storedWishlist : []);
       setImports(Array.isArray(storedImports) ? storedImports : []);
       // У каждой установки свой id — по нему отличаем свою копию от чужой коллекции.
       const merged = { ...DEFAULT_SETTINGS, ...storedSettings };
       if (!merged.profile?.id)
         merged.profile = { id: makeId(), name: merged.profile?.name ?? "" };
+      merged.dataVersion = 2;
       setSettings(merged);
       loaded.current = true;
       setReady(true);
@@ -332,7 +342,7 @@ function CollectionProvider({ children }) {
         return { count: imported.length };
       },
 
-      resetToDemo: () => setItems(createSeedItems()),
+      resetToDemo: () => setItems(createStarterItems()),
       clearAll: () => setItems([]),
     };
   }, [ready, items, wishlist, imports, settings, patchItem]);

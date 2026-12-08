@@ -176,15 +176,13 @@ function Settings() {
   const handleReset = (mode) => {
     const message =
       mode === "demo"
-        ? "Заменить коллекцию стартовым набором? Твои записи будут удалены."
+        ? "Начать заново с одним примером (Gorilla Original)? Твои записи будут удалены."
         : "Удалить ВСЮ коллекцию? Это нельзя отменить. Сначала сделай резервную копию.";
     if (!window.confirm(message)) return;
     if (mode === "demo") collection.resetToDemo();
     else collection.clearAll();
     showToast(
-      mode === "demo"
-        ? "Стартовая коллекция восстановлена"
-        : "Коллекция очищена",
+      mode === "demo" ? "Коллекция начата заново" : "Коллекция очищена",
     );
   };
 
@@ -488,8 +486,7 @@ function Settings() {
             className="btn btn-block"
             onClick={() => handleReset("demo")}
           >
-            <FontAwesomeIcon icon={faArrowRotateLeft} /> Вернуть стартовую
-            коллекцию
+            <FontAwesomeIcon icon={faArrowRotateLeft} /> Начать заново с примера
           </button>
           <button
             type="button"
