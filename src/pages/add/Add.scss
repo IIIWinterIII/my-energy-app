@@ -1,0 +1,288 @@
+.add-page {
+  max-width: 47.5rem;
+
+  .add-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    .page-title {
+      flex: 1;
+      font-size: 1.5rem;
+    }
+  }
+
+  .add-back {
+    width: 2.5rem;
+    height: 2.75rem;
+    margin-left: -8px;
+    font-size: 1.25rem;
+  }
+
+  .add-clear {
+    min-height: 2.5rem;
+    padding: 0 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .add-catalog-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    background: linear-gradient(100deg, var(--accent-soft), var(--surface) 70%);
+
+    > span:nth-child(2) {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    small {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    > svg {
+      color: var(--text-muted);
+    }
+  }
+
+  .add-catalog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+
+  .add-locked-banner {
+    margin-bottom: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    background: var(--surface-2);
+  }
+
+  .field-lock {
+    margin-left: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .form-tip {
+    display: block;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+  }
+
+  // ===== Фото =====
+  .photo-picker {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .photo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 13.75rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    border: 2px dashed var(--surface-3);
+    background: var(--surface);
+
+    &.has-photo {
+      border-style: solid;
+      border-color: var(--border);
+    }
+  }
+
+  .photo-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-weight: 600;
+
+    svg {
+      font-size: 2rem;
+      color: var(--accent-text);
+    }
+  }
+
+  .photo-empty-hint {
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .photo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+  }
+
+  .photo-remove {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--glass);
+    font-size: 1.125rem;
+  }
+
+  // ===== Поля =====
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .form-rating {
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.75rem 0.875rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: var(--accent);
+      }
+
+      &::placeholder {
+        color: var(--text-muted);
+        opacity: 0.7;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+
+  .field-label {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .field-sublabel {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .field-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .number-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.625rem;
+  }
+
+  .number-input {
+    position: relative;
+
+    input {
+      padding-right: 2.5rem;
+    }
+  }
+
+  .number-unit {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.25rem;
+  }
+
+  .form-warning {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--star);
+    background: color-mix(in srgb, var(--star) 12%, transparent);
+
+    a {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  }
+
+  .form-error {
+    margin: 0.25rem 0 0.75rem;
+    color: var(--danger);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  // Кнопка «Добавить» всегда под пальцем, над нижней навигацией.
+  .form-submit {
+    position: sticky;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + 0.5rem);
+    z-index: 10;
+    padding-top: 0.5rem;
+  }
+}

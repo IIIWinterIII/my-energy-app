@@ -1,5 +1,6 @@
-// Переменные для тёмной темы
-$background-color: #121212;
-$text-color: #ffffff;
-$card-bg: #1e1e1e;
-$accent-color: #ff5722;
+// SCSS-переменные для того, что нельзя сделать CSS-переменными (media-запросы).
+// Цвета темы — CSS-переменные в global.scss.
+$max-width: 720px;
+$max-width-desktop: 1120px;
+$wide: 600px;
+$desktop: 1024px;

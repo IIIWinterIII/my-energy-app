@@ -1,133 +1,100 @@
-import { useState } from "react";
+import { useMemo } from "react";
+import PropTypes from "prop-types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowDownWideShort } from "@fortawesome/free-solid-svg-icons";
 
+import ProductCard from "../../../../components_global/product_card/ProductCard";
+import { getBrands, SORT_OPTIONS } from "../../../../utils/collection";
 import "./AllProductsFeed.scss";
-import dataEnergy from "../../../../dataEnergy";
 
-import FavoriteButton from "../../../../components_global/FavoriteButton.jsx";
+const FILTER_CHIPS = [
+  { id: "all", label: "Все" },
+  { id: "favorite", label: "♥ Избранное" },
+  { id: "sugarFree", label: "Без сахара" },
+  { id: "unrated", label: "Без оценки" },
+];
 
-function AllProductsFeed() {
-  const [filtersState, setFiltersState] = useState({
-    brand: "Все",
-    sugar_free: false,
-    popular: false,
-    new: false,
-  });
-
-  const filters = [
-    { id: "all", name: "Все", type: "tag" },
-    { id: "new", name: "Новые", type: "tag" },
-    { id: "popular", name: "Популярные", type: "tag" },
-    { id: "sugar_free", name: "Без сахара", type: "tag" },
-    {
-      id: "brand",
-      name: "По бренду",
-      type: "dropdown",
-      options: [
-        "Все",
-        "Red Bull",
-        "Monster",
-        "Adrenaline",
-        "Tornado energy",
-        "Gorilla",
-      ],
-    },
-  ];
-
-  const handleFilterChange = (filterId, value) => {
-    if (filterId === "all") {
-      setFiltersState({
-        brand: "Все",
-        sugar_free: false,
-        popular: false,
-        new: false,
-      });
-    } else {
-      setFiltersState((prevState) => ({
-        ...prevState,
-        [filterId]: value,
-      }));
-    }
-  };
-
-  const isAllActive =
-    filtersState.brand === "Все" &&
-    !filtersState.sugar_free &&
-    !filtersState.popular &&
-    !filtersState.new;
-
-  const filteredProducts = dataEnergy.filter((product) => {
-    const { brand, sugar_free, popular, new: isNew } = filtersState;
-
-    const matchesBrand = brand === "Все" || product.brand === brand;
-    const matchesSugarFree = sugar_free ? product.isSugarFree : true;
-    const matchesPopular = popular ? product.isPopular : true;
-    const matchesNew = isNew ? product.isNew : true;
-
-    return matchesBrand && matchesSugarFree && matchesPopular && matchesNew;
-  });
+function AllProductsFeed({
+  items,
+  visible,
+  filter,
+  onFilterChange,
+  brand,
+  onBrandChange,
+  sort,
+  onSortChange,
+}) {
+  // Бренды берутся из самой коллекции, а не из захардкоженного списка.
+  const brands = useMemo(() => getBrands(items), [items]);
 
   return (
-    <div className="all-product-home-container">
-      <div className="filters">
-        {filters.map((filter) => {
-          if (filter.type === "dropdown") {
-            return (
-              <div key={filter.id} className="filter-item select-btn-filter">
-                <label className="filter-label">{filter.name}</label>
-                <select
-                  className="filter-select"
-                  onChange={(e) =>
-                    handleFilterChange(filter.id, e.target.value)
-                  }
-                  value={filtersState[filter.id]}
-                >
-                  {filter.options.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            );
-          } else {
-            return (
-              <button
-                className={`filter-item btn-filter ${
-                  filter.id === "all"
-                    ? isAllActive
-                      ? "active"
-                      : ""
-                    : filtersState[filter.id]
-                    ? "active"
-                    : ""
-                }`}
-                key={filter.id}
-                onClick={() =>
-                  handleFilterChange(filter.id, !filtersState[filter.id])
-                }
-              >
-                {filter.name}
-              </button>
-            );
-          }
-        })}
-      </div>
-
-      <div className="grid">
-        {filteredProducts.map((product) => (
-          <div key={product.id} className="product-card">
-            <FavoriteButton id={product.id} />
-            <img
-              className="product-image"
-              src={product.image}
-              alt={product.name}
-            />
-            <h3 className="product-name">{product.name}</h3>
-          </div>
+    <section className="feed">
+      <div className="chips-row" role="group" aria-label="Фильтры">
+        {FILTER_CHIPS.map((chip) => (
+          <button
+            key={chip.id}
+            type="button"
+            className={`chip ${filter === chip.id ? "active" : ""}`}
+            aria-pressed={filter === chip.id}
+            onClick={() => onFilterChange(chip.id)}
+          >
+            {chip.label}
+          </button>
         ))}
       </div>
-    </div>
+
+      {brands.length > 1 && (
+        <div className="chips-row" role="group" aria-label="Бренд">
+          {brands.map((name) => (
+            <button
+              key={name}
+              type="button"
+              className={`chip chip-brand ${brand === name ? "active" : ""}`}
+              aria-pressed={brand === name}
+              onClick={() => onBrandChange(brand === name ? "" : name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="feed-toolbar">
+        <span className="feed-count">Найдено: {visible.length}</span>
+        <label className="feed-sort">
+          <FontAwesomeIcon icon={faArrowDownWideShort} />
+          <span className="visually-hidden">Сортировка</span>
+          <select
+            value={sort}
+            onChange={(event) => onSortChange(event.target.value)}
+          >
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="product-grid">
+        {visible.map((item) => (
+          <ProductCard key={item.id} item={item} />
+        ))}
+      </div>
+    </section>
   );
 }
+
+AllProductsFeed.propTypes = {
+  items: PropTypes.array.isRequired,
+  visible: PropTypes.array.isRequired,
+  filter: PropTypes.string.isRequired,
+  onFilterChange: PropTypes.func.isRequired,
+  brand: PropTypes.string.isRequired,
+  onBrandChange: PropTypes.func.isRequired,
+  sort: PropTypes.string.isRequired,
+  onSortChange: PropTypes.func.isRequired,
+};
 
 export default AllProductsFeed;

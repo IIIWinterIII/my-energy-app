@@ -2,9 +2,52 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Энергетики — моя коллекция</title>
+    <meta
+      name="description"
+      content="Карманная коллекция энергетиков, которые я пробовал"
+    />
+    <meta name="theme-color" content="#0e0f11" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Иконка вкладки: ICO/PNG для всех браузеров, SVG — чёткая для современных -->
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- Режим «приложения» на iPhone после добавления на экран «Домой» -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Энергетики" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Применяем сохранённую тему до отрисовки, чтобы экран не мигал -->
+    <script>
+      try {
+        var a = JSON.parse(
+          localStorage.getItem("energy-collection:appearance"),
+        );
+        if (a) {
+          var r = document.documentElement;
+          for (var k in a.attrs) r.setAttribute(k, a.attrs[k]);
+          for (var v in a.vars) r.style.setProperty(v, a.vars[v]);
+          r.style.fontSize = a.fontSize;
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", a.bg);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

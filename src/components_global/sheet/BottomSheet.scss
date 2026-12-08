@@ -1,0 +1,88 @@
+@use "../../styles/variables" as *;
+
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.55);
+  animation: sheet-fade 0.2s ease;
+
+  @media (min-width: $desktop) {
+    align-items: center;
+    padding: 1.5rem;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 90dvh;
+  padding-bottom: var(--safe-bottom);
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--surface);
+  box-shadow: 0 -10px 2.5rem rgb(0 0 0 / 0.4);
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  @media (min-width: $desktop) {
+    max-height: 84dvh;
+    border-radius: 1.5rem;
+    padding-bottom: 0;
+  }
+}
+
+.sheet-handle {
+  width: 2.5rem;
+  height: 0.3125rem;
+  margin: 0.5rem auto 0;
+  border-radius: 999px;
+  background: var(--surface-3);
+
+  @media (min-width: $desktop) {
+    display: none;
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+}
+
+.sheet-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1.25rem 1.25rem;
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(2.5rem);
+    opacity: 0.6;
+  }
+}

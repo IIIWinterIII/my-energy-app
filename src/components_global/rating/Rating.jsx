@@ -1,36 +1,48 @@
-import { useState } from "react";
 import PropTypes from "prop-types";
 
-import "./Rating.scss"
+import "./Rating.scss";
 
-const Rating = ({ productId, initialRating, onUpdateRating }) => {
-    const [rating, setRating] = useState(initialRating);
-  
-    const handleRatingChange = (newRating) => {
-      setRating(newRating);
-      onUpdateRating(productId, newRating); // Отправляем новый рейтинг
-    };
-  
-    return (
-      <div className="rating-container">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <span
-            key={star}
-            className={`star ${star <= rating ? "filled" : ""}`}
-            onClick={() => handleRatingChange(star)}
-          >
+// Повторное нажатие на ту же звезду снимает оценку.
+function Rating({ value, onChange, size = "md" }) {
+  const readOnly = !onChange;
+
+  return (
+    <div
+      className={`rating rating-${size} ${readOnly ? "read-only" : ""}`}
+      role={readOnly ? "img" : "radiogroup"}
+      aria-label={`Оценка ${value} из 5`}
+    >
+      {[1, 2, 3, 4, 5].map((star) =>
+        readOnly ? (
+          <span key={star} className={`star ${star <= value ? "filled" : ""}`}>
             ★
           </span>
-        ))}
-      </div>
-    );
-  };
-  
+        ) : (
+          <button
+            key={star}
+            type="button"
+            role="radio"
+            aria-checked={star === value}
+            aria-label={`${star} из 5`}
+            className={`star ${star <= value ? "filled" : ""}`}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              onChange(star === value ? 0 : star);
+            }}
+          >
+            ★
+          </button>
+        ),
+      )}
+    </div>
+  );
+}
 
 Rating.propTypes = {
-  productId: PropTypes.string.isRequired,
-  initialRating: PropTypes.number.isRequired,
-  onUpdateRating: PropTypes.func.isRequired,
+  value: PropTypes.number.isRequired,
+  onChange: PropTypes.func,
+  size: PropTypes.oneOf(["sm", "md", "lg"]),
 };
 
 export default Rating;

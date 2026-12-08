@@ -1,0 +1,173 @@
+.friends-icon {
+  color: #fff !important;
+  background: var(--foreign) !important;
+  box-shadow: 0 0.5rem 1.5rem
+    color-mix(in srgb, var(--foreign) 35%, transparent) !important;
+}
+
+.friend-avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--foreign),
+    color-mix(in srgb, var(--foreign) 50%, #ff4fa3)
+  );
+
+  &.large {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.75rem;
+  }
+}
+
+.friends-page {
+  max-width: 47.5rem;
+
+  .friend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-top: 1rem;
+    list-style: none;
+  }
+
+  .friend-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border-radius: var(--radius);
+    border: 1px dashed color-mix(in srgb, var(--foreign) 55%, var(--border));
+    background: linear-gradient(
+      100deg,
+      var(--foreign-soft),
+      var(--surface) 60%
+    );
+  }
+
+  .friend-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .friend-name {
+    font-weight: 800;
+  }
+
+  .friend-meta,
+  .friend-date {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .friend-preview {
+    display: flex;
+
+    span {
+      width: 1.75rem;
+      height: 2.5rem;
+      margin-left: -0.5rem;
+    }
+  }
+
+  .friend-chevron {
+    color: var(--text-muted);
+  }
+}
+
+.friend-page {
+  .friend-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-left: -0.25rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  // Баннер «чужой коллекции» — сразу видно, что это не твоё.
+  .friend-banner {
+    position: relative;
+    margin-bottom: 0.5rem;
+    padding: 2.5rem 1.125rem 1.125rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px dashed var(--foreign);
+    background:
+      radial-gradient(
+        circle at 100% 0%,
+        color-mix(in srgb, var(--foreign) 40%, transparent),
+        transparent 60%
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 0.75rem,
+        color-mix(in srgb, var(--foreign) 6%, transparent) 0.75rem 1.5rem
+      ),
+      var(--surface);
+  }
+
+  .friend-banner-ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 1.125rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--foreign);
+  }
+
+  .friend-banner-main {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .friend-banner-title {
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .friend-banner-meta {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .friend-banner-hint {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--foreign);
+  }
+
+  .friend-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.25rem 0 0.875rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .friend-remove {
+    margin-top: 1.5rem;
+  }
+}
