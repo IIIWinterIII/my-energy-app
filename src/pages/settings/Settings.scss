@@ -1,0 +1,436 @@
+@use "../../styles/variables" as *;
+
+.settings-page {
+  max-width: 47.5rem;
+
+  .settings-header {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .settings-back {
+    width: 2.5rem;
+    height: 2.75rem;
+    margin-left: -8px;
+    font-size: 1.25rem;
+
+    @media (min-width: $desktop) {
+      display: none;
+    }
+  }
+
+  // ===== Предпросмотр =====
+  .settings-preview {
+    position: sticky;
+    top: calc(var(--safe-top) + 0.5rem);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    background:
+      radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 60%),
+      var(--surface);
+    box-shadow: var(--shadow);
+
+    p {
+      font-size: 0.9375rem;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      b {
+        display: block;
+        font-size: 1rem;
+      }
+
+      small {
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+      }
+    }
+
+    .preview-dot {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      background: var(--accent);
+      box-shadow: 0 0 1.125rem
+        color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+
+    .preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+  }
+
+  // ===== Блоки =====
+  .settings-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .settings-title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+
+    svg {
+      color: var(--accent-text);
+    }
+  }
+
+  .setting-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .setting-hint {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  // ===== Тема =====
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .theme-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: 0.875rem;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    transition: border-color 0.2s ease;
+
+    &.active {
+      border-color: var(--accent);
+    }
+  }
+
+  .theme-swatch {
+    --swatch-card: #fff;
+
+    position: relative;
+    width: 100%;
+    height: 3rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgb(128 128 128 / 0.3);
+    overflow: hidden;
+
+    // Мини-«карточка» и акцент внутри образца.
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0.5rem;
+      height: 1rem;
+      border-radius: 0.3125rem;
+      background: var(--swatch-card);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+
+  .theme-swatch-system {
+    background: linear-gradient(135deg, #0e0f11 50%, #f3f4f6 50%);
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .theme-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  // ===== Акцент =====
+  .color-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .color-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--dot-ink);
+    background: var(--dot);
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 0.3125rem transparent;
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.15s ease;
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    &.active {
+      box-shadow:
+        0 0 0 3px var(--surface),
+        0 0 0 0.3125rem var(--dot),
+        0 0 1.125rem var(--dot);
+    }
+  }
+
+  // ===== Цвет текста =====
+  .text-color-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .text-tone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0.5rem 0.25rem;
+    border-radius: 0.75rem;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    cursor: pointer;
+
+    &.active {
+      border-color: var(--accent);
+    }
+  }
+
+  .text-tone-sample {
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .text-tone-custom:not([style*="color"]) {
+    background: linear-gradient(90deg, #ff5c5c, #ffd93c, #3ce1ff, #9b7bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-tone-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  // ===== Масштаб =====
+  .scale-picker button {
+    min-height: 3rem;
+    font-weight: 800;
+  }
+
+  .scale-caption {
+    margin-top: -6px;
+    text-align: center;
+  }
+
+  // ===== Данные =====
+  .storage-status {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    svg {
+      margin-top: 3px;
+    }
+
+    &.ok {
+      background: var(--accent-soft);
+
+      svg {
+        color: var(--accent-text);
+      }
+    }
+
+    &.warn {
+      background: color-mix(in srgb, var(--star) 12%, transparent);
+
+      svg {
+        color: var(--star);
+      }
+    }
+  }
+
+  .storage-hint {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .data-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+  }
+
+  .danger-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .profile-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    input {
+      min-height: 3rem;
+      margin-top: 0.25rem;
+      padding: 0 0.875rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+
+      &:focus {
+        border-color: var(--accent);
+      }
+    }
+  }
+
+  .settings-footer {
+    margin: 1.5rem 0 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+}
+
+// Окно импорта рендерится в body (портал), поэтому стили вне .settings-page.
+.import-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+
+  .import-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+    padding: 0.875rem;
+    border-radius: 0.875rem;
+    background: var(--surface-2);
+
+    &.foreign,
+    &.unknown {
+      border: 1px dashed var(--foreign);
+      background: var(--foreign-soft);
+
+      .import-avatar {
+        background: var(--foreign);
+        color: #fff;
+      }
+    }
+  }
+
+  .import-avatar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+
+  .import-owner {
+    font-weight: 800;
+  }
+
+  .setting-hint {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .import-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.875rem;
+    border-radius: 0.875rem;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface);
+
+    span {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    &.primary {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+  }
+}

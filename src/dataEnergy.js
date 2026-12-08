@@ -1,140 +1,121 @@
-const dataEnergy = [
+// Стартовая коллекция: попадает в хранилище только при самом первом запуске.
+// Дальше все изменения (оценки, избранное, удаление) живут в IndexedDB.
+
+const imageModules = import.meta.glob("./assets/images/*.webp", {
+  eager: true,
+  import: "default",
+});
+
+// "asset:flash-original" -> URL картинки из сборки (хэш в имени меняется
+// между сборками, поэтому в базе храним ключ, а не сам URL).
+export const bundledImages = Object.fromEntries(
+  Object.entries(imageModules).map(([path, url]) => [
+    path.split("/").pop().replace(".webp", ""),
+    url,
+  ]),
+);
+
+export function resolveImage(image) {
+  if (!image) return "";
+  if (image.startsWith("asset:")) return bundledImages[image.slice(6)] ?? "";
+  return image;
+}
+
+const base = {
+  volume: 500,
+  caffeine: 160,
+  taurine: 60,
+  sugar: 54,
+  description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
+  note: "",
+  timesDrunk: 1,
+  triedAt: "",
+};
+
+const seed = [
   {
-    id: 1,
     name: "Adrenaline Extra",
     brand: "Adrenaline",
     flavor: "Extra",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/Adrenaline-extra.webp",
-    isNew: true, // Новый
-    isPopular: false, // Не популярный
-    isSugarFree: false, // С сахаром
-    isFavorite: false,
-    rating: 4.2, // Рейтинг
+    image: "Adrenaline-extra",
+    sugarFree: false,
+    favorite: false,
+    rating: 4,
   },
   {
-    id: 2,
     name: "Flash energy Berry Mix",
     brand: "Flash energy",
     flavor: "Berry Mix",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/flash-berry-mix.webp",
-    isNew: false, // Не новый
-    isPopular: true, // Популярный
-    isSugarFree: false, // С сахаром
-    isFavorite: false,
-    rating: 3.8, // Рейтинг
+    image: "flash-berry-mix",
+    sugarFree: false,
+    favorite: false,
+    rating: 4,
   },
   {
-    id: 3,
     name: "Flash energy Original",
     brand: "Flash energy",
     flavor: "Original",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/flash-original.webp",
-    isNew: false, // Не новый
-    isPopular: true, // Популярный
-    isSugarFree: true, // Без сахара
-    isFavorite: true,
-    rating: 4.5, // Рейтинг
+    image: "flash-original",
+    sugarFree: true,
+    favorite: true,
+    rating: 5,
   },
   {
-    id: 4,
     name: "Gorilla Original",
     brand: "Gorilla",
     flavor: "Original",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/Gorilla_origanal.webp",
-    isNew: true, // Новый
-    isPopular: false, // Не популярный
-    isSugarFree: false, // С сахаром
-    isFavorite: false,
-    rating: 3.2, // Рейтинг
+    image: "Gorilla_origanal",
+    sugarFree: false,
+    favorite: false,
+    rating: 3,
   },
   {
-    id: 5,
     name: "Tornado energy Iceberry",
     brand: "Tornado energy",
     flavor: "Iceberry",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/Tornado-iceberry.webp",
-    isNew: false, // Не новый
-    isPopular: true, // Популярный
-    isSugarFree: true, // Без сахара
-    isFavorite: true,
-    rating: 4.7, // Рейтинг
+    image: "Tornado-iceberry",
+    sugarFree: true,
+    favorite: true,
+    rating: 5,
   },
   {
-    id: 6,
     name: "Tornado energy Lemoncake",
     brand: "Tornado energy",
     flavor: "Lemoncake",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/Tornado-lemoncake.webp",
-    isNew: false, // Не новый
-    isPopular: false, // Не популярный
-    isSugarFree: false, // С сахаром
-    isFavorite: false,
-    rating: 3.0, // Рейтинг
+    image: "Tornado-lemoncake",
+    sugarFree: false,
+    favorite: false,
+    rating: 3,
   },
   {
-    id: 7,
     name: "Tornado energy Storm",
     brand: "Tornado energy",
     flavor: "Storm",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/tornado-storm.webp",
-    isNew: true, // Новый
-    isPopular: true, // Популярный
-    isSugarFree: true, // Без сахара
-    isFavorite: false,
-    rating: 4.0, // Рейтинг
+    image: "tornado-storm",
+    sugarFree: true,
+    favorite: false,
+    rating: 4,
   },
   {
-    id: 8,
     name: "Tornado energy Watermelon",
     brand: "Tornado energy",
     flavor: "Watermelon",
-    volume: 500,
-    caffeine: 160,
-    taurine: 60,
-    sugar: 54,
-    description: "Классический энергетик с богатым вкусом и бодрящим эффектом.",
-    image: "src/assets/images/tornado-watermelon.webp",
-    isNew: false, // Не новый
-    isPopular: false, // Не популярный
-    isSugarFree: true, // Без сахара
-    isFavorite: false,
-    rating: 3.6, // Рейтинг
+    image: "tornado-watermelon",
+    sugarFree: true,
+    favorite: false,
+    rating: 4,
   },
 ];
 
-export default dataEnergy;
+export function createSeedItems() {
+  const now = Date.now();
+  return seed.map((item, index) => ({
+    ...base,
+    ...item,
+    id: `seed-${index + 1}`,
+    image: `asset:${item.image}`,
+    sugar: item.sugarFree ? 0 : base.sugar,
+    createdAt: now - (seed.length - index) * 1000,
+    updatedAt: now,
+  }));
+}

@@ -1,65 +1,56 @@
-.search-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px;
+// Поиск прилипает к верху экрана при прокрутке.
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 calc(var(--page-x) * -1);
+  padding: calc(var(--safe-top) + 0.5rem) var(--page-x) 0.5rem;
+  background: linear-gradient(var(--bg) 80%, transparent);
 
-  .fixed-line {
+  .search-field {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    border: 1px solid #555;
-    border-radius: 50px;
-    padding: 5px 15px;
-    background-color: #333;
-    transition: all 0.3s ease;
+    height: 3rem;
+    padding: 0 0.25rem 0 1rem;
+    border-radius: 0.875rem;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease;
 
-    &:hover {
-      border-color: #66ff66;
-    }
-
-    .icon-search {
-      font-size: 20px;
-      color: #888;
-      transition: color 0.3s ease;
-
-      &:hover {
-        color: #66ff66;
-      }
-    }
-
-    .search-bar {
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #fff;
-      font-size: 16px;
-      padding: 8px 12px;
-      width: 200px;
-      margin-left: 10px;
-      transition: width 0.3s ease;
-
-      &:focus {
-        width: 250px;
-        border-bottom: 2px solid #66ff66;
-      }
-
-      &::placeholder {
-        color: #aaa;
-      }
+    &:focus-within {
+      border-color: var(--accent);
     }
   }
 
-  // Для мобильных устройств
-  @media (max-width: 768px) {
-    .search-bar {
-      width: 150px;
+  .search-icon {
+    color: var(--text-muted);
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 0.75rem;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
     }
   }
 
-  @media (max-width: 480px) {
-    .search-bar {
-      width: 120px;
-    }
+  .search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--text-muted);
+    font-size: 1.125rem;
   }
 }

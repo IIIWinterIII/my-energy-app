@@ -1,64 +1,90 @@
-.top-products {
-  padding: 20px;
-  text-align: center;
-}
+.top-page {
+  max-width: 47.5rem;
 
-.top-products-title {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 20px;
-}
+  .segmented {
+    margin: 1rem 0;
+  }
 
-.top-products-list {
-  display: flex;
-  flex-direction: column; /* Отображаем карточки по одной в строке */
-  gap: 20px;
-}
+  .top-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+  }
 
-.product-card {
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-  transition: transform 0.3s ease;
-  width: 100%; /* Убедимся, что карточка занимает всю ширину родителя */
-  max-width: 350px; /* Ограничиваем максимальную ширину карточки */
-  margin: 0 auto; /* Центрируем карточку по горизонтали */
-  border: 2px solid #ddd; /* Стандартная серая граница */
-}
+  .top-item {
+    --place-color: var(--text-muted);
 
-.product-card:hover {
-  transform: scale(1.05);
-}
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.15s ease;
 
-.product-image {
-  width: 100%;
-  max-width: 150px;
-  border-radius: 10px;
-}
+    &:active {
+      transform: scale(0.98);
+    }
 
-.product-name {
-  font-size: 1.1rem;
-  font-weight: 500;
-  margin: 10px 0;
-}
+    &.gold {
+      --place-color: #ffd34d;
+    }
 
-.product-rating {
-  font-size: 1rem;
-  color: #888;
-}
+    &.silver {
+      --place-color: #cfd6de;
+    }
 
-.product-card.gold {
-  border-color: #ffd700; /* Золотая граница для первого места */
-}
+    &.bronze {
+      --place-color: #e0965a;
+    }
 
-.product-card.silver {
-  border-color: #c0c0c0; /* Серебряная граница для второго места */
-}
+    &.gold,
+    &.silver,
+    &.bronze {
+      border-color: color-mix(in srgb, var(--place-color) 45%, transparent);
+      background: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--place-color) 14%, var(--surface)),
+        var(--surface) 60%
+      );
+    }
+  }
 
-.product-card.bronze {
-  border-color: #cd7f32; /* Бронзовая граница для третьего места */
-}
+  .top-place {
+    flex: none;
+    width: 1.75rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--place-color);
+  }
 
-.product-card .rating-section {
-  margin-top: 10px;
+  .top-thumb {
+    flex: none;
+    width: 3.5rem;
+    height: 4rem;
+    border-radius: 0.625rem;
+    overflow: hidden;
+  }
+
+  .top-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .top-name {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-meta {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
 }

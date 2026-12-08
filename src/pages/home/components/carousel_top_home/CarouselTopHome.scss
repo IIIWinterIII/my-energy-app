@@ -1,121 +1,79 @@
 .carousel-container {
-  padding: 20px;
-  width: 100%;
-  text-align: center;
-  
-  h3 {
-    font-size: 24px;
-    color: #fff;
-    margin-bottom: 20px;
+  // Лента во всю ширину экрана, без боковых отступов страницы.
+  margin: 0 calc(var(--page-x) * -1);
+
+  .carousel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 var(--page-x);
+
+    .section-title {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .carousel-more {
+    padding: 0.5rem 0 0.5rem 1rem;
+    font-size: 0.875rem;
     font-weight: 600;
+    color: var(--accent-text);
   }
 
-  .swiper {
+  .carousel-slide {
+    width: 8.25rem;
+  }
+
+  .carousel-card {
+    --can-color: var(--accent);
+
     position: relative;
-    width: 100%;
-    padding-bottom: 20px;
-  }
+    display: block;
+    height: 11.25rem;
+    padding: 0.75rem 0.75rem 3rem;
+    border-radius: var(--radius);
+    background:
+      radial-gradient(
+        circle at 50% 35%,
+        color-mix(in srgb, var(--can-color) 35%, transparent),
+        transparent 65%
+      ),
+      linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid color-mix(in srgb, var(--can-color) 25%, var(--border));
+    transition: transform 0.2s ease;
 
-  .slide {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: transparent;   
-    border-radius: 10px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    
-    .product-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px;
-      transition: transform 0.3s ease;
-      border-radius: 10px;
-
-      .img-product {
-        width: 100%;
-        max-width: 180px;
-        height: auto;
-        border-radius: 10px;
-        transition: transform 0.3s ease;
-      }
-
-      .name-product {
-        font-size: 16px;
-        color: #fff;
-        margin-top: 10px;
-        text-align: center;
-        font-weight: 500;
-        transition: color 0.3s ease;
-      }
+    &:active {
+      transform: scale(0.96);
     }
 
+    .can-image {
+      filter: drop-shadow(0 0.5rem 0.75rem rgb(0 0 0 / 0.35));
+    }
   }
 
-  // Стиль для пагинации
-  .swiper-pagination {
+  .carousel-caption {
     position: absolute;
-    bottom: 10px;
-    width: 100%;
+    left: 0.625rem;
+    right: 0.625rem;
+    bottom: 0.5rem;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
+    flex-direction: column;
+    line-height: 1.2;
 
-    .swiper-pagination-bullet {
-      background-color: #888;   
-      width: 10px;
-      height: 10px;
-      margin: 0 5px;
-      border-radius: 50%;
-      opacity: 0.7;
-      transition: background-color 0.3s ease;
-    }
-
-    .swiper-pagination-bullet-active {
-      background-color: #66ff66;  
+    span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 
-  // Мобильная адаптивность
-  @media (max-width: 768px) {
-    h3 {
-      font-size: 20px;
-    }
-
-    .swiper {
-      padding-bottom: 30px;
-    }
-
-    .slide {
-      .product-block {
-        width: 80%;
-      }
-
-      .img-product {
-        max-width: 140px;
-      }
-    }
+  .carousel-brand {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
   }
 
-  @media (max-width: 480px) {
-    h3 {
-      font-size: 18px;
-    }
-
-    .swiper {
-      padding-bottom: 40px;
-    }
-
-    .slide {
-      .product-block {
-        width: 100%;
-      }
-
-      .img-product {
-        max-width: 120px;
-      }
-    }
+  .carousel-name {
+    font-size: 0.875rem;
+    font-weight: 700;
   }
 }
